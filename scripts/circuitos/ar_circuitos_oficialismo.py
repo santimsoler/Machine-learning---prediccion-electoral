@@ -133,3 +133,8 @@ ax[1].axhline(0, color="grey", lw=.8); ax[1].set_xlabel("Hogares con NBI 2022 (%
 ax[1].legend(fontsize=8, frameon=False); ax[1].set_title("Desvio del circuito segun su pobreza")
 for a_ in ax: a_.spines[["top", "right"]].set_visible(False)
 fig.tight_layout(); fig.savefig(os.path.join(R, "oficialismo_circuitos.png"), dpi=150)
+print("guardado en", R)
+try:                                         # en Colab muestra el grafico debajo de la celda
+    from IPython.display import Image, display; display(Image(os.path.join(R, "oficialismo_circuitos.png")))
+except Exception:
+    pass
