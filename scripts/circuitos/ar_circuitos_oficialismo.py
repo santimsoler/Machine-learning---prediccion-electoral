@@ -19,7 +19,13 @@ import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# raiz del repositorio: si corre como archivo, sale de su ubicacion; pegado en Colab (no hay __file__) clona el repo
+try:
+    RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+except NameError:
+    RAIZ = os.environ.get("RAIZ", "/content/Machine-learning---prediccion-electoral")
+    if not os.path.exists(os.path.join(RAIZ, "data", "panel_modelo_eleccion.csv")):
+        os.system(f"git clone -q --depth 1 https://github.com/santimsoler/Machine-learning---prediccion-electoral {RAIZ}")
 MUNICIPIOS = {"goya": {"nombre": "Goya", "provincia": "Corrientes", "codprov_dine": "05", "depto_dine": "GOYA",
                        "unidades": {"00012": "12", "0012A": "12A+12C", "0012C": "12A+12C", "0012B": "12B", "00013": "13+13A",
                                     "0013A": "13+13A", "00014": "14", "00015": "15", "00016": "16"}}}
@@ -27,6 +33,14 @@ MUN = os.environ.get("MUNICIPIO", "goya"); M = MUNICIPIOS[MUN]
 ESC = os.environ.get("ESCRUTINIOS", os.path.join(RAIZ, "data", "circuitos", "escrutinios"))
 D = os.path.join(RAIZ, "data", "circuitos", MUN); R = os.path.join(RAIZ, "results", "circuitos", MUN)
 os.makedirs(R, exist_ok=True)
+# escrutinios por mesa 2003-2019: si no estan en la carpeta, se bajan de PoliticaArgentina/data_warehouse (5-8 MB cada uno)
+URL_ESC = "https://raw.githubusercontent.com/PoliticaArgentina/data_warehouse/master/electorAr/data/escrutinios_provisorios/"
+os.makedirs(ESC, exist_ok=True)
+for _a in (2003, 2007, 2011, 2015, 2019):
+    _f = os.path.join(ESC, f"arg_presi_gral{_a}.csv")
+    if not os.path.exists(_f):
+        import urllib.request
+        print("bajando", os.path.basename(_f)); urllib.request.urlretrieve(URL_ESC + os.path.basename(_f), _f)
 OFI = {2003: "0135", 2007: "0134", 2011: "0131", 2015: "0131", 2019: "00009"}   # lista oficialista en cada archivo
 OFI_2023 = "UNION POR LA PATRIA"
 norm = lambda c: str(c).strip().zfill(5)
