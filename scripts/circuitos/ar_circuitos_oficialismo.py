@@ -97,7 +97,7 @@ print(T.to_string())
 # 2) sensibilidad de cada circuito al clima nacional: pendiente del voto del circuito sobre el voto nacional,
 #    solo elecciones con oficialismo peronista (2003-2015 y 2023, primera vuelta) para no mezclar signos
 pp = P[(P.oficialismo_peronista == 1) & (P.vuelta == 1)]
-sens = pp.groupby("unidad").apply(lambda g: pd.Series({
+sens = pp.groupby("unidad")[["y_share_nacional", "y_share_oficialismo", "y_desvio_nacional"]].apply(lambda g: pd.Series({
     "pendiente_vs_nacional": np.polyfit(g.y_share_nacional, g.y_share_oficialismo, 1)[0],
     "desvio_medio_vs_nacional": g.y_desvio_nacional.mean(), "elecciones": len(g)}))
 # 3) el desvio de 2019 (oficialismo no peronista) frente al de los oficialismos peronistas
@@ -105,7 +105,7 @@ d19 = P[P.anio == 2019].set_index("unidad").y_desvio_nacional
 sens["desvio_2019_macri"] = d19
 perfil = pd.read_csv(os.path.join(D, "perfil_censal_2022_circuitos.csv"))
 perfil["unidad"] = perfil.iloc[:, 0].map(lambda c: M["unidades"].get(norm(c), c))
-pf = perfil.groupby("unidad").apply(lambda g: pd.Series({
+pf = perfil.groupby("unidad")[["% hogares con NBI", "% 20-29 con secundario completo o mas", "poblacion 2022"]].apply(lambda g: pd.Series({
     "pct_nbi_2022": np.average(g["% hogares con NBI"], weights=g["poblacion 2022"]),
     "pct_secundario_20_29_2022": np.average(g["% 20-29 con secundario completo o mas"], weights=g["poblacion 2022"])}))
 sens = sens.join(pf).round(2)
