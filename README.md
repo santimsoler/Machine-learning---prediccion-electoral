@@ -68,9 +68,16 @@ Entre circuitos, la correlación del desvío con el NBI es +0,83 con oficialismo
 
 ![Circuitos](results/circuitos/goya/oficialismo_circuitos.png)
 
-**Corrientes, toda la provincia** (`scripts/circuitos/ar_circuitos_oficialismo_provincia.py`, `PROVINCIA=corrientes`). Mismo análisis para los 25 departamentos y las unidades comparables de circuitos. Las unidades y el perfil censal salen del repositorio Analisis-electoral-a-nivel-cirucito-del-fpv. Por ahora es 2003-2019; 2023 entra cuando esté la descarga de la DINE de toda la provincia.
+**Corrientes, toda la provincia** (`scripts/circuitos/ar_circuitos_oficialismo_provincia.py`, `PROVINCIA=corrientes`). Mismo análisis, 2003-2023, para los 25 departamentos y 158 unidades comparables de circuitos. Las unidades y el perfil censal salen del repositorio Analisis-electoral-a-nivel-cirucito-del-fpv; los radios se reparten entre circuitos por las construcciones.
 
-- **Departamentos:** con oficialismo peronista, todos votaron al oficialismo por encima del país. Capital, 3 puntos más; Mburucuyá, San Roque y Berón de Astrada, más de 23. En 2019, con Macri, Capital y San Cosme lo votaron 11 y 14 puntos por encima del país y San Miguel, 16 por debajo.
-- **Circuitos (91 con padrón coherente):** el desvío respecto del país cambia de signo según quién gobierna. Con los ocupados sin aportes, la correlación es +0,68 con oficialismos peronistas y −0,71 con Macri. Los circuitos más informales también siguen más el clima nacional (correlación +0,68 con la pendiente).
+- **Departamentos:** con oficialismo peronista, los 25 votaron al oficialismo por encima del país. Capital, 0,8 puntos más; Mburucuyá, San Roque y San Miguel, más de 21. En 2019, con Macri, Capital y San Cosme lo votaron 11 y 14 puntos por encima del país y San Miguel, 16 por debajo.
+- **Circuitos (97 con padrón coherente):** el desvío respecto del país cambia de signo según quién gobierna:
+
+| Variable | Desvío con oficialismo peronista | Desvío 2019 (Macri) | Pendiente sobre el voto nacional |
+|---|---|---|---|
+| Sin obra social, prepaga ni plan | +0,70 | −0,73 | +0,67 |
+| Ocupados sin aportes | +0,69 | −0,63 | +0,61 |
+| Jóvenes de 20 a 29 con secundario completo | −0,51 | +0,69 | −0,56 |
+| Hogares con NBI | +0,45 | −0,51 | +0,46 |
 
 Resultados en `results/circuitos/corrientes/`; panel en `data/circuitos/corrientes/panel_circuitos_oficialismo.csv` y `panel_departamentos_oficialismo.csv`.
