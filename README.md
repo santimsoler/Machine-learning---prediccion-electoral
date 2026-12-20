@@ -43,3 +43,27 @@ Regresión del voto nacional del oficialismo con validación temporal en ventana
 - **Scripts:** `scripts/entrega2/` (`e2_core.py` núcleo de validación; `e2_stage1…9` etapas; `colab_texto_wikipedia.py` descarga y conteo del texto).
 - **Datos nuevos:** `data/texto_conteos.csv` (conteos de diccionario por elección, desde Wikipedia), `data/fuerza_partido_previa.csv` (fuerza histórica del partido oficialista).
 - **Resultados:** `results/entrega2/` (tablas de validación, prueba, ablación, robustez).
+
+## Nivel circuito: Argentina (`scripts/circuitos/`)
+
+Extiende el panel regional (provincias) al nivel más fino con resultados publicados, el circuito electoral, con la misma definición de oficialismo que `panel_modelo_eleccion.csv`: Kirchner 2003, FpV 2007-2015, Juntos por el Cambio 2019 y Unión por la Patria 2023 (primera vuelta y balotaje). Empieza por Goya (Corrientes) y se sigue con el resto de la provincia.
+
+- **Script:** `scripts/circuitos/ar_circuitos_oficialismo.py` (`MUNICIPIO=goya`; los escrutinios por mesa 2003-2019 de [PoliticaArgentina/data_warehouse](https://github.com/PoliticaArgentina/data_warehouse) se indican con `ESCRUTINIOS=<carpeta>`).
+- **Panel:** `data/circuitos/goya/panel_circuitos_oficialismo.csv`, una fila por circuito y elección, con el voto del oficialismo y su desvío respecto del país y de la provincia.
+- **Perfil censal 2022 por circuito:** del repositorio [Analisis-electoral-a-nivel-cirucito-del-fpv](https://github.com/santimsoler/Analisis-electoral-a-nivel-cirucito-del-fpv).
+
+**Goya.** El desvío de cada circuito respecto del voto nacional cambia de signo según quién sea el oficialismo:
+
+| Circuito | NBI 2022 | Desvío medio con oficialismo peronista | Desvío 2019 (Macri) |
+|---|---|---|---|
+| 12 (centro) | 5,4% | +0,3 | +11,6 |
+| 12A+12C | 9,4% | +10,7 | −2,9 |
+| 12B | 14,8% | +19,8 | −16,5 |
+| 13+13A | 14,1% | +16,0 | −10,1 |
+| 14 | 10,4% | +17,1 | −17,2 |
+| 15 | 25,9% | +22,1 | −20,9 |
+| 16 | 20,2% | +21,2 | −16,8 |
+
+Entre circuitos, la correlación del desvío con el NBI es +0,83 con oficialismos peronistas y −0,78 en 2019. Los circuitos pobres no votan al oficialismo sino al peronismo: el desvío regional depende de la identidad del oficialismo, no solo del clima nacional. Con oficialismos peronistas, los circuitos pobres además amplifican el clima nacional: por cada punto que cambia el voto nacional, el 12 cambia 1,15 y los rurales cerca de 2. Son 7 unidades y es descriptivo.
+
+![Circuitos](results/circuitos/goya/oficialismo_circuitos.png)
