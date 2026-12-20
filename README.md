@@ -67,3 +67,10 @@ Extiende el panel regional (provincias) al nivel más fino con resultados public
 Entre circuitos, la correlación del desvío con el NBI es +0,83 con oficialismos peronistas y −0,78 en 2019. Los circuitos pobres no votan al oficialismo sino al peronismo: el desvío regional depende de la identidad del oficialismo, no solo del clima nacional. Con oficialismos peronistas, los circuitos pobres además amplifican el clima nacional: por cada punto que cambia el voto nacional, el 12 cambia 1,15 y los rurales cerca de 2. Son 7 unidades y es descriptivo.
 
 ![Circuitos](results/circuitos/goya/oficialismo_circuitos.png)
+
+**Corrientes, toda la provincia** (`scripts/circuitos/ar_circuitos_oficialismo_provincia.py`, `PROVINCIA=corrientes`). Mismo análisis para los 25 departamentos y las unidades comparables de circuitos. Las unidades y el perfil censal salen del repositorio Analisis-electoral-a-nivel-cirucito-del-fpv. Por ahora es 2003-2019; 2023 entra cuando esté la descarga de la DINE de toda la provincia.
+
+- **Departamentos:** con oficialismo peronista, todos votaron al oficialismo por encima del país. Capital, 3 puntos más; Mburucuyá, San Roque y Berón de Astrada, más de 23. En 2019, con Macri, Capital y San Cosme lo votaron 11 y 14 puntos por encima del país y San Miguel, 16 por debajo.
+- **Circuitos (91 con padrón coherente):** el desvío respecto del país cambia de signo según quién gobierna. Con los ocupados sin aportes, la correlación es +0,68 con oficialismos peronistas y −0,71 con Macri. Los circuitos más informales también siguen más el clima nacional (correlación +0,68 con la pendiente).
+
+Resultados en `results/circuitos/corrientes/`; panel en `data/circuitos/corrientes/panel_circuitos_oficialismo.csv` y `panel_departamentos_oficialismo.csv`.
